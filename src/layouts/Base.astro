@@ -1,0 +1,62 @@
+---
+import { url } from '../lib/url';
+
+export const MENU = [
+  { id: 'actividades', texto: 'Actividades' },
+  { id: 'lineas', texto: 'Líneas' },
+  { id: 'grupos', texto: 'Grupos' },
+  { id: 'recursos', texto: 'Recursos' },
+  { id: 'nosotros', texto: 'Nosotros' },
+  { id: 'contacto', texto: 'Contacto' },
+] as const;
+export type Seccion = (typeof MENU)[number]['id'];
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  actual?: Seccion;
+}
+const { titulo, descripcion, actual } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titulo}</title>
+<meta name="description" content={descripcion}>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href={url('assets/logos/simbolo-gem.png')}>
+<link rel="preload" href={url('assets/fonts/EBGaramond-latin.woff2')} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={url('assets/fonts/AlegreyaSans-400-latin.woff2')} as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href={url('css/tokens.css')}>
+<link rel="stylesheet" href={url('css/componentes.css')}>
+<link rel="stylesheet" href={url('css/sitio.css')}>
+<link rel="stylesheet" href={url('css/paginas.css')}>
+</head>
+<body>
+<a class="gem-saltar rotulo" href="#contenido">Ir al contenido</a>
+<header class="gem-encabezado">
+ <div class="gem-contenedor">
+  <a class="gem-logo" href={url()}><img src={url('assets/logos/logo-gem.png')} width="340" height="270" alt="GEM, inicio"></a>
+  <nav aria-label="Principal">
+   <ul class="gem-menu rotulo">
+    {MENU.map((m) => <li><a href={url(`${m.id}/`)} aria-current={m.id === actual ? 'page' : undefined}>{m.texto}</a></li>)}
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main class="gem-contenedor" id="contenido">
+<slot />
+</main>
+
+<footer class="gem-pie">
+ <div class="gem-contenedor">
+  <div><p class="titular-3">Grupo Estudiantil de Matemáticas</p><p class="cuerpo gem-suave">Facultad de Ciencias<br>Universidad Nacional de Ingeniería</p></div>
+  <nav aria-label="Pie"><ul class="nota">{MENU.map((m) => <li><a href={url(`${m.id}/`)}>{m.texto}</a></li>)}</ul></nav>
+  <p class="nota">¿Tienes una duda?<br><a href="mailto:gem@ejemplo.edu">gem@ejemplo.edu</a></p>
+ </div>
+</footer>
+</body>
+</html>

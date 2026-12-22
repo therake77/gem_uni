@@ -1,0 +1,22 @@
+---
+import type { Grupo } from '../data/grupos';
+import { linea } from '../data/lineas';
+import { contacto, url } from '../lib/url';
+
+interface Props {
+  g: Grupo;
+  /** En la página de la línea no hace falta repetir el nombre de la línea */
+  conLinea?: boolean;
+}
+const { g, conLinea = true } = Astro.props;
+---
+<li class="gem-grupo">
+ <p class="gem-tipo nota"><span class="gem-marca gem-marca--grande gem-marca--grupo" aria-hidden="true"></span><span>{conLinea ? <a href={url(`lineas/${g.linea}/`)}>{linea(g.linea).nombre}</a> : 'Grupo de estudio'}</span></p>
+ <div class="gem-grupo__tema"><h3 class="titular-3">{g.tema}</h3><p class="cuerpo">{g.descripcion}</p></div>
+ <dl class="gem-grupo__datos">
+  <div><dt class="nota gem-suave">Reunión</dt><dd class="cuerpo">{g.dia}, {g.hora}</dd></div>
+  <div><dt class="nota gem-suave">Requisito</dt><dd class="cuerpo">{g.requisito}</dd></div>
+  <div><dt class="nota gem-suave">Duración</dt><dd class="cuerpo">{g.semanas} semanas</dd></div>
+ </dl>
+ <p><a class="gem-grupo__accion rotulo" href={contacto('grupo', g.tema)}>Unirme a {g.tema}</a></p>
+</li>

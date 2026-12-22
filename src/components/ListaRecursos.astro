@@ -1,0 +1,18 @@
+---
+import type { Recurso } from '../data/recursos';
+import { url } from '../lib/url';
+
+interface Props {
+  items: Recurso[];
+}
+const { items } = Astro.props;
+---
+<ul class="gem-recursos">
+ {items.map((r) => (
+  <li class="gem-recurso">
+   <h3 class="rotulo"><a href={url(`recursos/${r.archivo}.pdf`)}>{r.titulo}</a></h3>
+   <p class="cuerpo">{r.descripcion}</p>
+   <p class="nota gem-suave">PDF, {r.paginas} páginas</p>
+  </li>
+ ))}
+</ul>

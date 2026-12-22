@@ -1,0 +1,25 @@
+---
+import type { Actividad } from '../data/actividades';
+import { linea } from '../data/lineas';
+import { cuando, fecha } from '../lib/consultas';
+import { dia, mes } from '../lib/fechas';
+import { url } from '../lib/url';
+import Tipo from './Tipo.astro';
+
+interface Props {
+  a: Actividad;
+}
+const { a } = Astro.props;
+const f = fecha(a);
+const datos = [cuando(a), a.lugar].join('. ') + (a.nota ? `. ${a.nota}` : '');
+---
+<li class="gem-afiche" id={a.id}>
+ <div class="gem-afiche__imagen"><img src={url(a.figura.src)} width={a.figura.ancho} height={a.figura.alto} alt={a.figura.alt} loading="lazy"></div>
+ <div class="gem-afiche__fecha"><time datetime={a.inicio}><span class="titular-2">{dia(f)}</span> <span class="cuerpo">{mes(f)}</span></time></div>
+ <div class="gem-afiche__cuerpo">
+  <Tipo tipo={a.tipo} />
+  <h3 class="titular-3">{a.titulo}</h3>
+  <p class="cuerpo gem-suave">{datos}</p>
+  <p class="nota">{a.linea ? <a href={url(`lineas/${a.linea}/`)}>{linea(a.linea).nombre}</a> : 'Todo el GEM'}</p>
+ </div>
+</li>

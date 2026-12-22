@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Afiche from '../components/Afiche.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Llamado from '../components/Llamado.astro';
+import Migas from '../components/Migas.astro';
+import Tipo from '../components/Tipo.astro';
+import { proximas } from '../lib/consultas';
+import { contacto, url } from '../lib/url';
+
+const lista = proximas();
+---
+<Base titulo="Actividades · GEM" descripcion="Charlas y talleres del GEM, UNI." actual="actividades">
+<Migas pasos={[{ texto: 'Actividades' }]} />
+<Cabecera titulo="Actividades" entrada="Charlas abiertas y talleres de cada línea. No hace falta inscribirse.">
+ <img src={url('assets/figuras/binomio.svg')} width="400" height="400" alt="Cuadrado de un binomio: a² + 2ab + b²">
+</Cabecera>
+
+<section class="gem-seccion" aria-labelledby="t-proximas">
+ <div class="gem-cabeza">
+  <h2 class="titular-2" id="t-proximas">Próximas</h2>
+  <ul class="gem-leyenda nota">
+   <li class="gem-tipo"><span class="gem-marca gem-marca--charla" aria-hidden="true"></span>Charla</li>
+   <li class="gem-tipo"><span class="gem-marca gem-marca--taller" aria-hidden="true"></span>Taller</li>
+  </ul>
+ </div>
+ {lista.length > 0
+  ? <ul class="gem-afiches">{lista.map((a) => <Afiche a={a} />)}</ul>
+  : <p class="cuerpo gem-lectura">No hay fechas programadas. Vuelve pronto.</p>}
+</section>
+
+<section class="gem-seccion" aria-labelledby="t-diferencia">
+ <h2 class="titular-2 gem-tras" id="t-diferencia">Charla o taller</h2>
+ <div class="gem-dos">
+  <div>
+   <Tipo tipo="charla" grande clase="rotulo" />
+   <p class="cuerpo">Abierta a todos. Alguien explica un tema desde cero.</p>
+   <p class="nota gem-suave">Sin inscripción. Trae papel.</p>
+  </div>
+  <div>
+   <Tipo tipo="taller" grande clase="rotulo" />
+   <p class="cuerpo">Lo organiza una línea. Trabajas en la sesión y sales con algo hecho.</p>
+   <p class="nota gem-suave">Cada taller dice qué traer.</p>
+  </div>
+ </div>
+</section>
+
+<Llamado titulo="¿Quieres dar una charla?" boton="Proponer" href={contacto('proponer', 'una charla')} />
+</Base>

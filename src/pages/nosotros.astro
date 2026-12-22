@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Migas from '../components/Migas.astro';
+import { contacto, url } from '../lib/url';
+---
+<Base titulo="Nosotros · GEM" descripcion="Qué es el GEM de la Facultad de Ciencias de la UNI." actual="nosotros">
+<Migas pasos={[{ texto: 'Nosotros' }]} />
+<Cabecera titulo="Nosotros" entrada="El Grupo Estudiantil de Matemáticas (GEM) reúne a estudiantes de la Facultad de Ciencias de la Universidad Nacional de Ingeniería.">
+ <img src={url('assets/figuras/pitagoras.svg')} width="380" height="416" alt="Triángulo rectángulo 3, 4, 5 con un cuadrado sobre cada lado">
+</Cabecera>
+
+<section class="gem-seccion gem-nosotros" aria-labelledby="t-que">
+ <div class="gem-nosotros__texto">
+  <h2 class="titular-2" id="t-que">Qué hacemos</h2>
+  <p class="cuerpo gem-lectura">Estudiamos matemáticas fuera del horario de clase. Las charlas son de todo el GEM; los talleres y los grupos de estudio los propone cada línea.</p>
+ </div>
+ <ul class="gem-alcances">
+  <li><span class="gem-tipo rotulo"><span class="gem-marca gem-marca--charla" aria-hidden="true"></span>Charla</span><span class="cuerpo">Todo el GEM</span></li>
+  <li><span class="gem-tipo rotulo"><span class="gem-marca gem-marca--taller" aria-hidden="true"></span>Taller</span><span class="cuerpo">Una línea</span></li>
+  <li><span class="gem-tipo rotulo"><span class="gem-marca gem-marca--grupo" aria-hidden="true"></span>Grupo de estudio</span><span class="cuerpo">Una línea, sin cupo</span></li>
+ </ul>
+</section>
+
+<section class="gem-seccion gem-fin" aria-labelledby="t-preguntas">
+ <h2 class="titular-2 gem-tras" id="t-preguntas">Preguntas</h2>
+ <div class="gem-preguntas gem-lectura">
+  <details><summary class="rotulo">¿Hay que inscribirse a una charla?</summary><p class="cuerpo">No. Ven y trae papel.</p></details>
+  <details><summary class="rotulo">¿Los grupos tienen cupo?</summary><p class="cuerpo">No. Solo piden un requisito para seguir el ritmo.</p></details>
+  <details><summary class="rotulo">¿Puedo proponer un tema?</summary><p class="cuerpo">Sí. <a href={contacto('proponer')}>Escríbenos</a>.</p></details>
+ </div>
+</section>
+</Base>

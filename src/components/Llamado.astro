@@ -1,0 +1,14 @@
+---
+interface Props {
+  titulo: string;
+  boton: string;
+  href: string;
+}
+const { titulo, boton, href } = Astro.props;
+---
+<section class="gem-seccion gem-fin">
+ <div class="gem-llamado">
+  <h2 class="titular-3">{titulo}</h2>
+  <a class="gem-boton rotulo" href={href}>{boton}</a>
+ </div>
+</section>

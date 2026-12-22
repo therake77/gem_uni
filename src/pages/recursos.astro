@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import ListaRecursos from '../components/ListaRecursos.astro';
+import Llamado from '../components/Llamado.astro';
+import Migas from '../components/Migas.astro';
+import { lineas } from '../data/lineas';
+import { recursosDe } from '../lib/consultas';
+import { contacto, url } from '../lib/url';
+
+const porLinea = lineas.map((l) => ({ l, items: recursosDe(l.id) })).filter((x) => x.items.length > 0);
+---
+<Base titulo="Recursos · GEM" descripcion="Apuntes y ejercicios del GEM, UNI." actual="recursos">
+<Migas pasos={[{ texto: 'Recursos' }]} />
+<Cabecera titulo="Recursos" entrada="Apuntes y ejercicios en PDF, por línea.">
+ <img src={url('assets/figuras/tales.svg')} width="420" height="220" alt="Triángulo inscrito en una semicircunferencia, con el ángulo recto marcado">
+</Cabecera>
+
+<section class="gem-seccion" aria-label="Recursos por línea">
+ {porLinea.map(({ l, items }) => (
+  <section class="gem-area">
+   <h2 class="titular-3"><a href={url(`lineas/${l.id}/`)}>{l.nombre}</a></h2>
+   <ListaRecursos items={items} />
+  </section>
+ ))}
+</section>
+
+<Llamado titulo="¿Tienes apuntes?" boton="Compartir" href={contacto('otro', 'compartir apuntes')} />
+</Base>

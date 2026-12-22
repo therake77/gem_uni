@@ -1,0 +1,21 @@
+/* GEM: ajustes de composición propios de las páginas del sitio. */
+.gem-cabeza{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--espacio-4);margin-bottom:var(--espacio-5)}
+.gem-intro{margin:var(--espacio-3) 0 var(--espacio-5)}
+.gem-intro--amplia{margin-bottom:var(--espacio-6)}
+.gem-tras{margin-bottom:var(--espacio-5)}
+.gem-mas{margin-top:var(--espacio-5)}
+
+/* Nosotros */
+.gem-nosotros{display:grid;gap:var(--espacio-5)}
+.gem-nosotros__texto{display:grid;gap:var(--espacio-4);align-content:start}
+.gem-alcances{display:grid;align-content:start;padding:0;list-style:none;border-top:var(--trazo-fino) solid var(--linea)}
+.gem-alcances li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.618fr);gap:var(--espacio-3);align-items:baseline;padding-block:var(--espacio-3);border-bottom:var(--trazo-fino) solid var(--linea)}
+@media (min-width:860px){.gem-nosotros{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:var(--espacio-6)}}
+
+/* Contacto */
+.gem-contacto{display:grid;gap:var(--espacio-5);padding-bottom:var(--espacio-7)}
+@media (min-width:860px){.gem-contacto{grid-template-columns:1fr 1.618fr;gap:var(--espacio-6)}}
+
+/* Página de línea */
+.gem-fin{padding-bottom:var(--espacio-7)}
+.gem-volver{margin-bottom:var(--espacio-5)}

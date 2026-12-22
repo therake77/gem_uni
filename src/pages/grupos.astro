@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Llamado from '../components/Llamado.astro';
+import Migas from '../components/Migas.astro';
+import TarjetaGrupo from '../components/TarjetaGrupo.astro';
+import { grupos } from '../data/grupos';
+import { contacto, url } from '../lib/url';
+---
+<Base titulo="Grupos de estudio · GEM" descripcion="Grupos de estudio del GEM, UNI: horarios y requisitos." actual="grupos">
+<Migas pasos={[{ texto: 'Grupos' }]} />
+<Cabecera titulo="Grupos de estudio" entrada="Un tema, una reunión por semana. Sin cupo.">
+ <img src={url('assets/figuras/impares.svg')} width="400" height="400" alt="Suma de impares: 1+3+5+7+9 = 5²">
+</Cabecera>
+
+<section class="gem-seccion" aria-labelledby="t-abiertos">
+ <h2 class="titular-2 gem-tras" id="t-abiertos">Abiertos</h2>
+ {grupos.length > 0
+  ? <ul class="gem-grupos">{grupos.map((g) => <TarjetaGrupo g={g} />)}</ul>
+  : <p class="cuerpo gem-lectura">No hay grupos abiertos ahora.</p>}
+</section>
+
+<section class="gem-seccion" aria-labelledby="t-como">
+ <h2 class="titular-2 gem-tras" id="t-como">Cómo unirte</h2>
+ <ol class="gem-pasos">
+  <li><h3 class="titular-3">Elige</h3><p class="cuerpo">Revisa horario y requisito.</p></li>
+  <li><h3 class="titular-3">Escríbenos</h3><p class="cuerpo">Desde el botón del grupo.</p></li>
+  <li><h3 class="titular-3">Ven</h3><p class="cuerpo">Un tema y ejercicios cada semana.</p></li>
+ </ol>
+</section>
+
+<Llamado titulo="¿Falta un tema?" boton="Proponer un grupo" href={contacto('proponer', 'un grupo')} />
+</Base>

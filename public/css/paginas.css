@@ -1,0 +1,85 @@
+/* GEM: piezas del sitio de varias páginas. Usa los tokens de tokens.css. */
+
+/* Ruta (migas) */
+.gem-migas{margin-bottom:var(--espacio-5)}
+.gem-migas ol{display:flex;flex-wrap:wrap;gap:var(--espacio-1) 0;padding:0;list-style:none}
+.gem-migas li+li::before{content:"/";margin-inline:var(--espacio-2);color:var(--linea-control)}
+.gem-migas [aria-current=page]{color:var(--tinta-suave)}
+
+/* Enlace "ir a la página" */
+.gem-ir{display:inline-flex;align-items:center;gap:var(--espacio-2);min-height:var(--alto-control);width:fit-content}
+.gem-ir::after{content:"→";font-family:var(--font-serif);font-size:1.2em;line-height:1;transition:transform .12s}
+.gem-ir:hover::after{transform:translateX(4px)}
+
+/* Resúmenes de la portada: una fila por página */
+.gem-resumenes{padding:0;list-style:none;border-bottom:var(--trazo-fino) solid var(--linea)}
+.gem-resumen{display:grid;gap:var(--espacio-4) var(--espacio-6);padding-block:var(--espacio-6);border-top:var(--trazo-fino) solid var(--linea)}
+.gem-resumen__cabeza{display:grid;gap:var(--espacio-3);align-content:start}
+.gem-resumen__cabeza h2 a{color:inherit;text-decoration:none}
+.gem-resumen__cabeza h2 a:hover{color:var(--azul-enlace);text-decoration:underline;text-decoration-thickness:2px}
+.gem-resumen__cuerpo{display:grid;gap:var(--espacio-4);align-content:start}
+@media (min-width:860px){.gem-resumen{grid-template-columns:minmax(0,1fr) minmax(0,1.618fr)}}
+
+/* Lista corta de fechas */
+.gem-proximas{padding:0;list-style:none;border-top:var(--trazo-fino) solid var(--linea)}
+.gem-proximas li{display:grid;grid-template-columns:var(--espacio-7) minmax(0,1fr) auto;gap:var(--espacio-4);align-items:baseline;padding-block:var(--espacio-3);border-bottom:var(--trazo-fino) solid var(--linea)}
+.gem-proximas time{display:inline-flex;align-items:baseline;gap:var(--espacio-2)}
+.gem-proximas .titular-3{font-size:25px;line-height:30px}
+
+/* Líneas en miniatura */
+.gem-mini-lineas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:var(--espacio-3) var(--espacio-5);padding:0;list-style:none}
+.gem-mini-lineas a{display:grid;grid-template-columns:var(--espacio-6) minmax(0,1fr);gap:var(--espacio-3);align-items:center;min-height:var(--espacio-6);color:var(--tinta);text-decoration:none}
+.gem-mini-lineas a:hover span{color:var(--azul-enlace);text-decoration:underline}
+
+/* Grupos de la semana (portada) */
+.gem-semana{padding:0;list-style:none;border-top:var(--trazo-fino) solid var(--linea)}
+.gem-semana li{display:grid;grid-template-columns:var(--espacio-7) minmax(0,1fr);gap:var(--espacio-4);align-items:baseline;padding-block:var(--espacio-2);border-bottom:var(--trazo-fino) solid var(--linea)}
+
+/* Mosaico de las seis líneas en la cabecera */
+.gem-mosaico{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--espacio-4);width:100%;max-width:300px}
+
+/* Pasos numerados */
+.gem-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--espacio-5);padding:0;list-style:none;counter-reset:paso}
+.gem-pasos li{display:grid;gap:var(--espacio-2);align-content:start;padding-top:var(--espacio-4);border-top:var(--trazo-figura) solid var(--tinta);counter-increment:paso}
+.gem-pasos li::before{content:counter(paso);font-family:var(--font-serif);font-size:52px;line-height:54px;font-weight:500}
+
+/* Dos columnas de explicación */
+.gem-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--espacio-5) var(--espacio-6)}
+.gem-dos>div{display:grid;gap:var(--espacio-3);align-content:start;padding:var(--espacio-5);background:var(--panel)}
+
+/* Llamado al final de página */
+.gem-llamado{display:grid;gap:var(--espacio-4);align-items:center;padding:var(--espacio-4) var(--espacio-5);border:var(--trazo-figura) solid var(--tinta);border-radius:var(--radio-trazo);background:var(--amarillo)}
+.gem-llamado .gem-boton{justify-self:start}
+@media (min-width:860px){.gem-llamado{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);align-items:center}.gem-llamado .gem-boton{justify-self:end}}
+
+/* Tabla resumen */
+.gem-tabla{width:100%;border-collapse:collapse}
+.gem-tabla th,.gem-tabla td{padding:var(--espacio-3) var(--espacio-3) var(--espacio-3) 0;border-bottom:var(--trazo-fino) solid var(--linea);text-align:left;vertical-align:baseline}
+.gem-tabla thead th{border-bottom:var(--trazo-marca) solid var(--tinta)}
+.gem-tabla td.num,.gem-tabla th.num{text-align:right;font-variant-numeric:tabular-nums}
+.gem-tabla-marco{overflow-x:auto}
+
+/* Preguntas */
+.gem-preguntas{border-top:var(--trazo-fino) solid var(--linea)}
+.gem-preguntas details{border-bottom:var(--trazo-fino) solid var(--linea)}
+.gem-preguntas summary{display:flex;justify-content:space-between;align-items:center;gap:var(--espacio-4);min-height:var(--alto-control);padding-block:var(--espacio-3);cursor:pointer;list-style:none}
+.gem-preguntas summary::-webkit-details-marker{display:none}
+.gem-preguntas summary::after{content:"+";font-family:var(--font-serif);font-size:32px;line-height:1}
+.gem-preguntas details[open] summary::after{content:"−"}
+.gem-preguntas summary:hover{color:var(--azul-enlace)}
+.gem-preguntas details>p{padding-bottom:var(--espacio-4)}
+
+/* Datos de contacto */
+.gem-datos-contacto{display:grid;gap:var(--espacio-4);align-content:start}
+.gem-datos-contacto dl{display:grid;border-top:var(--trazo-fino) solid var(--linea)}
+.gem-datos-contacto dl>div{display:grid;gap:var(--espacio-1);padding-block:var(--espacio-3);border-bottom:var(--trazo-fino) solid var(--linea)}
+
+@media (max-width:640px){
+ .gem-proximas li{grid-template-columns:var(--espacio-6) minmax(0,1fr)}
+ .gem-proximas li>.gem-tipo{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){.gem-ir::after{transition:none}}
+
+/* Salto al contenido */
+.gem-saltar{position:absolute;left:var(--espacio-4);top:-200px;z-index:10;padding:var(--espacio-3) var(--espacio-4);background:var(--tinta);color:var(--papel)}
+.gem-saltar:focus{top:var(--espacio-2);color:var(--papel)}

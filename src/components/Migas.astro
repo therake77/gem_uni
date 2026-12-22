@@ -1,0 +1,15 @@
+---
+import { url } from '../lib/url';
+
+interface Props {
+  /** Pasos después de "Inicio". El último, sin href, es la página actual. */
+  pasos: { texto: string; href?: string }[];
+}
+const { pasos } = Astro.props;
+---
+<nav class="gem-migas nota" aria-label="Ruta">
+ <ol>
+  <li><a href={url()}>Inicio</a></li>
+  {pasos.map((p) => (p.href ? <li><a href={p.href}>{p.texto}</a></li> : <li aria-current="page">{p.texto}</li>))}
+ </ol>
+</nav>

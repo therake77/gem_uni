@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+---
+<Base titulo="Contacto · GEM" descripcion="Escribe al GEM, UNI." actual="contacto">
+<Migas pasos={[{ texto: 'Contacto' }]} />
+<section class="gem-contacto">
+ <div class="gem-datos-contacto">
+  <h1 class="titular-2">Escríbenos</h1>
+  <p class="entrada">Pregunta por una charla o un taller, o únete a un grupo de estudio.</p>
+  <dl>
+   <div><dt class="nota gem-suave">Correo</dt><dd class="cuerpo"><a href="mailto:gem@ejemplo.edu">gem@ejemplo.edu</a></dd></div>
+   <div><dt class="nota gem-suave">Lugar</dt><dd class="cuerpo">Facultad de Ciencias, UNI</dd></div>
+  </dl>
+ </div>
+ <form class="gem-formulario" action="mailto:gem@ejemplo.edu" method="post" enctype="text/plain">
+  <div class="gem-campo"><label class="rotulo" for="c-nombre">Nombre</label><input class="cuerpo" id="c-nombre" name="nombre" autocomplete="name" required></div>
+  <div class="gem-campo"><label class="rotulo" for="c-correo">Correo</label><input class="cuerpo" id="c-correo" name="correo" type="email" autocomplete="email" spellcheck="false" aria-describedby="c-correo-a" required><p class="nota gem-suave" id="c-correo-a">Te respondemos a esta dirección.</p></div>
+  <div class="gem-campo"><label class="rotulo" for="c-motivo">Motivo</label>
+   <select class="cuerpo" id="c-motivo" name="motivo">
+    <option value="charla">Charla o taller</option>
+    <option value="grupo">Unirme a un grupo</option>
+    <option value="proponer">Proponer un tema</option>
+    <option value="otro">Otro</option>
+   </select>
+  </div>
+  <div class="gem-campo"><label class="rotulo" for="c-mensaje">Mensaje</label><textarea class="cuerpo" id="c-mensaje" name="mensaje" required></textarea></div>
+  <button class="gem-boton rotulo" type="submit">Enviar</button>
+ </form>
+</section>
+</Base>
+
+<script>
+  // Rellena motivo y mensaje cuando se llega desde "Unirme a…" o "Proponer".
+  import type { Motivo } from '../lib/url';
+
+  const q = new URLSearchParams(location.search);
+  const motivo = q.get('motivo') as Motivo | null;
+  const tema = q.get('tema');
+  const sel = document.querySelector<HTMLSelectElement>('#c-motivo');
+  const txt = document.querySelector<HTMLTextAreaElement>('#c-mensaje');
+
+  if (sel && motivo && sel.querySelector(`option[value="${CSS.escape(motivo)}"]`)) sel.value = motivo;
+  if (txt && tema && !txt.value) {
+    txt.value =
+      motivo === 'grupo' ? `Quiero unirme a ${tema}.`
+      : motivo === 'proponer' ? `Quiero proponer ${tema}: `
+      : `Quiero ${tema}.`;
+  }
+</script>

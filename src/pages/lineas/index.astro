@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Llamado from '../../components/Llamado.astro';
+import Migas from '../../components/Migas.astro';
+import { lineas } from '../../data/lineas';
+import { conteo, lineasSinActividad, resumenLinea, unirCon } from '../../lib/consultas';
+import { contacto, url } from '../../lib/url';
+
+const vacias = lineasSinActividad().map((l) => l.corto);
+const filas = lineas.map((l) => ({ l, c: conteo(l.id) }));
+---
+<Base titulo="Líneas · GEM" descripcion="Las seis líneas del GEM, UNI." actual="lineas">
+<Migas pasos={[{ texto: 'Líneas' }]} />
+<Cabecera titulo="Líneas" entrada="Seis áreas de la matemática. Cada línea organiza sus talleres, grupos y material.">
+ <div class="gem-mosaico">{lineas.map((l) => <img src={url(`assets/lineas/${l.id}.svg`)} width="400" height="400" alt="">)}</div>
+</Cabecera>
+
+<section class="gem-seccion" aria-label="Las seis líneas">
+ <ul class="gem-lineas">
+  {lineas.map((l) => (
+   <li class="gem-linea">
+    <img src={url(`assets/lineas/${l.id}.svg`)} width="400" height="400" alt="" loading="lazy">
+    <div class="gem-linea__texto">
+     <h2 class="titular-3"><a href={url(`lineas/${l.id}/`)}>{l.nombre}</a></h2>
+     <p class="cuerpo">{l.resumen}</p>
+     <p class="nota gem-suave">{resumenLinea(l.id)}</p>
+    </div>
+   </li>
+  ))}
+ </ul>
+</section>
+
+<section class="gem-seccion" aria-labelledby="t-tabla">
+ <h2 class="titular-2 gem-tras" id="t-tabla">Resumen</h2>
+ <div class="gem-tabla-marco">
+  <table class="gem-tabla">
+   <thead><tr><th scope="col" class="rotulo">Línea</th><th scope="col" class="num rotulo">Grupos</th><th scope="col" class="num rotulo">Talleres</th><th scope="col" class="num rotulo">Recursos</th></tr></thead>
+   <tbody>
+    {filas.map(({ l, c }) => (
+     <tr>
+      <th scope="row" class="cuerpo"><a href={url(`lineas/${l.id}/`)}>{l.nombre}</a></th>
+      {[c.grupos, c.talleres, c.recursos].map((n) => (n ? <td class="num cuerpo">{n}</td> : <td class="num cuerpo gem-suave">–</td>))}
+     </tr>
+    ))}
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<Llamado
+ titulo={vacias.length ? `¿Tienes un tema para ${unirCon(vacias, 'o')}?` : '¿Tienes un tema para una línea?'}
+ boton="Proponer"
+ href={contacto('proponer', 'un tema')}
+/>
+</Base>

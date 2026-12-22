@@ -1,0 +1,11 @@
+---
+// Marca de color + nombre del tipo de actividad.
+interface Props {
+  tipo: 'charla' | 'taller' | 'grupo';
+  grande?: boolean;
+  clase?: string;
+}
+const { tipo, grande = false, clase = 'nota' } = Astro.props;
+const nombre = { charla: 'Charla', taller: 'Taller', grupo: 'Grupo de estudio' }[tipo];
+---
+<p class:list={['gem-tipo', clase]}><span class:list={['gem-marca', `gem-marca--${tipo}`, { 'gem-marca--grande': grande }]} aria-hidden="true"></span>{nombre}</p>

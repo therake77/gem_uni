@@ -1,0 +1,75 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import ListaRecursos from '../../components/ListaRecursos.astro';
+import Migas from '../../components/Migas.astro';
+import TarjetaGrupo from '../../components/TarjetaGrupo.astro';
+import Tipo from '../../components/Tipo.astro';
+import { lineas, type Linea } from '../../data/lineas';
+import { cuando, fecha, gruposDe, recursosDe, talleresDe } from '../../lib/consultas';
+import { dia, mes } from '../../lib/fechas';
+import { contacto, url } from '../../lib/url';
+
+export const getStaticPaths = (() => lineas.map((l) => ({ params: { linea: l.id }, props: { l } }))) satisfies GetStaticPaths;
+
+interface Props {
+  l: Linea;
+}
+const { l } = Astro.props;
+const grupos = gruposDe(l.id);
+const talleres = talleresDe(l.id);
+const recursos = recursosDe(l.id);
+const sinActividad = grupos.length + talleres.length === 0;
+
+// La última sección lleva el espacio final de la página.
+const secciones = [grupos.length > 0, talleres.length > 0, recursos.length > 0];
+const ultima = secciones.lastIndexOf(true);
+const clase = (i: number) => (i === ultima && !sinActividad ? 'gem-seccion gem-fin' : 'gem-seccion');
+---
+<Base titulo={`Línea de ${l.nombre} · GEM`} descripcion={`Línea de ${l.nombre} del Grupo Estudiantil de Matemáticas (GEM) de la UNI.`} actual="lineas">
+<Migas pasos={[{ texto: 'Líneas', href: url('lineas/') }, { texto: l.nombre }]} />
+<Cabecera titulo={`Línea de ${l.nombre}`} entrada={l.resumen}>
+ <img src={url(`assets/lineas/${l.id}.svg`)} width="400" height="400" alt={l.figuraAlt}>
+</Cabecera>
+
+{grupos.length > 0 && (
+ <section class={clase(0)} aria-labelledby="t-grupos">
+  <h2 class="titular-2 gem-tras" id="t-grupos">Grupos de estudio</h2>
+  <ul class="gem-grupos">{grupos.map((g) => <TarjetaGrupo g={g} conLinea={false} />)}</ul>
+ </section>
+)}
+
+{talleres.length > 0 && (
+ <section class={clase(1)} aria-labelledby="t-talleres">
+  <h2 class="titular-2 gem-tras" id="t-talleres">Talleres</h2>
+  <ul class="gem-agenda">
+   {talleres.map((a) => (
+    <li class="gem-evento">
+     <time class="gem-evento__fecha" datetime={a.inicio}><span class="titular-2">{dia(fecha(a))}</span><span class="nota">{mes(fecha(a))}</span></time>
+     <div class="gem-evento__cuerpo">
+      <Tipo tipo="taller" />
+      <h3 class="titular-3"><a href={url(`actividades/#${a.id}`)}>{a.titulo}</a></h3>
+      {a.descripcion && <p class="cuerpo gem-lectura">{a.descripcion}</p>}
+     </div>
+     <div class="gem-evento__datos cuerpo"><p>{cuando(a)}</p><p class="gem-suave">{a.lugar}</p></div>
+    </li>
+   ))}
+  </ul>
+ </section>
+)}
+
+{recursos.length > 0 && (
+ <section class={clase(2)} aria-labelledby="t-recursos">
+  <h2 class="titular-2 gem-tras" id="t-recursos">Recursos</h2>
+  <ListaRecursos items={recursos} />
+ </section>
+)}
+
+{sinActividad && (
+ <section class="gem-seccion gem-fin">
+  <h2 class="titular-2 gem-tras">Sin actividades por ahora</h2>
+  <p class="cuerpo gem-lectura">Esta línea todavía no tiene grupos de estudio ni talleres. Si quieres proponer un tema, <a href={contacto('proponer')}>escríbenos</a>.</p>
+ </section>
+)}
+</Base>

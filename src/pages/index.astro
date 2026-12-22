@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Tipo from '../components/Tipo.astro';
+import { grupos } from '../data/grupos';
+import { lineas } from '../data/lineas';
+import { fecha, proximas } from '../lib/consultas';
+import { dia, fechaLarga, mesCorto } from '../lib/fechas';
+import { url } from '../lib/url';
+
+const siguientes = proximas();
+const charla = siguientes.find((a) => a.tipo === 'charla');
+---
+<Base titulo="Grupo Estudiantil de Matemáticas (GEM) · UNI" descripcion="Estudiantes de la Facultad de Ciencias de la UNI. Hacemos charlas, talleres y grupos de estudio en seis líneas de la matemática.">
+
+<section class="gem-portada" id="inicio">
+ <div class="gem-portada__texto">
+  <h1 class="titular-1">Grupo Estudiantil de Matemáticas</h1>
+  <div>
+   <p class="entrada">Estudiantes de la Facultad de Ciencias de la UNI. Hacemos charlas, talleres y grupos de estudio en seis líneas de la matemática.</p>
+   <div class="gem-acciones">
+    <a class="gem-boton rotulo" href={url('actividades/')}>Ver actividades</a>
+    <a class="gem-boton gem-boton--secundario rotulo" href={url('lineas/')}>Conocer las líneas</a>
+   </div>
+  </div>
+ </div>
+ <div class="gem-portada__figura"><img src={url('assets/figuras/pitagoras.svg')} width="380" height="416" alt="Triángulo rectángulo 3, 4, 5 con un cuadrado sobre cada lado"></div>
+ <div class="gem-portada__aviso">
+  {charla ? (
+   <>
+    <div>
+     <p class="nota">Próxima charla: {fechaLarga(fecha(charla))}</p>
+     <p class="titular-3"><a href={url(`actividades/#${charla.id}`)}>{charla.titulo}</a></p>
+    </div>
+    <p class="nota">{charla.lugar}. Entrada libre.</p>
+   </>
+  ) : (
+   <div>
+    <p class="nota">Próxima charla</p>
+    <p class="titular-3">Pronto anunciamos la fecha.</p>
+   </div>
+  )}
+ </div>
+</section>
+
+<div class="gem-seccion gem-fin">
+<ul class="gem-resumenes">
+ <li class="gem-resumen">
+  <div class="gem-resumen__cabeza">
+   <h2 class="titular-2"><a href={url('actividades/')}>Actividades</a></h2>
+   <p class="cuerpo gem-suave">Charlas abiertas y talleres de cada línea. Casi siempre, viernes a las 17:30.</p>
+  </div>
+  <div class="gem-resumen__cuerpo">
+   {siguientes.length > 0 ? (
+    <ul class="gem-proximas">
+     {siguientes.slice(0, 2).map((a) => (
+      <li>
+       <time datetime={a.inicio}><span class="titular-3">{dia(fecha(a))}</span> <span class="nota">{mesCorto(fecha(a))}</span></time>
+       <a class="cuerpo" href={url(`actividades/#${a.id}`)}>{a.titulo}</a>
+       <Tipo tipo={a.tipo} />
+      </li>
+     ))}
+    </ul>
+   ) : <p class="cuerpo">No hay fechas programadas.</p>}
+   <a class="gem-ir rotulo" href={url('actividades/')}>Ver actividades</a>
+  </div>
+ </li>
+
+ <li class="gem-resumen">
+  <div class="gem-resumen__cabeza">
+   <h2 class="titular-2"><a href={url('lineas/')}>Líneas</a></h2>
+   <p class="cuerpo gem-suave">Seis áreas de la matemática. Cada una organiza sus talleres y grupos.</p>
+  </div>
+  <div class="gem-resumen__cuerpo">
+   <ul class="gem-mini-lineas">
+    {lineas.map((l) => <li><a href={url(`lineas/${l.id}/`)}><img src={url(`assets/lineas/${l.id}.svg`)} width="55" height="55" alt="" loading="lazy"><span class="cuerpo">{l.nombre}</span></a></li>)}
+   </ul>
+   <a class="gem-ir rotulo" href={url('lineas/')}>Ver líneas</a>
+  </div>
+ </li>
+
+ <li class="gem-resumen">
+  <div class="gem-resumen__cabeza">
+   <h2 class="titular-2"><a href={url('grupos/')}>Grupos de estudio</a></h2>
+   <p class="cuerpo gem-suave">Un tema, una reunión por semana. Sin cupo.</p>
+  </div>
+  <div class="gem-resumen__cuerpo">
+   <ul class="gem-semana">
+    {grupos.map((g) => <li><span class="rotulo">{g.dia}</span><span class="cuerpo">{g.tema}</span></li>)}
+   </ul>
+   <a class="gem-ir rotulo" href={url('grupos/')}>Ver grupos</a>
+  </div>
+ </li>
+
+ <li class="gem-resumen">
+  <div class="gem-resumen__cabeza">
+   <h2 class="titular-2"><a href={url('recursos/')}>Recursos</a></h2>
+   <p class="cuerpo gem-suave">Apuntes y ejercicios en PDF.</p>
+  </div>
+  <div class="gem-resumen__cuerpo"><a class="gem-ir rotulo" href={url('recursos/')}>Ver recursos</a></div>
+ </li>
+
+ <li class="gem-resumen">
+  <div class="gem-resumen__cabeza">
+   <h2 class="titular-2"><a href={url('nosotros/')}>Nosotros</a></h2>
+   <p class="cuerpo gem-suave">Estudiantes de Ciencias de la UNI. Hacemos matemáticas fuera de clase.</p>
+  </div>
+  <div class="gem-resumen__cuerpo"><a class="gem-ir rotulo" href={url('nosotros/')}>Más sobre el GEM</a></div>
+ </li>
+
+ <li class="gem-resumen">
+  <div class="gem-resumen__cabeza">
+   <h2 class="titular-2"><a href={url('contacto/')}>Contacto</a></h2>
+   <p class="cuerpo gem-suave">Dudas, propuestas o unirte a un grupo.</p>
+  </div>
+  <div class="gem-resumen__cuerpo">
+   <a class="gem-ir rotulo" href={url('contacto/')}>Escribir</a>
+   <p class="nota gem-suave"><a href="mailto:gem@ejemplo.edu">gem@ejemplo.edu</a></p>
+  </div>
+ </li>
+</ul>
+</div>
+
+</Base>

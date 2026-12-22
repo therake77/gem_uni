@@ -1,0 +1,11 @@
+---
+interface Props {
+  titulo: string;
+  entrada: string;
+}
+const { titulo, entrada } = Astro.props;
+---
+<section class="gem-cabecera">
+ <div class="gem-cabecera__texto"><h1 class="titular-2">{titulo}</h1><p class="entrada">{entrada}</p></div>
+ <div class="gem-cabecera__figura"><slot /></div>
+</section>
